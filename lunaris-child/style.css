@@ -1,0 +1,895 @@
+/*
+Theme Name: Lunaris Child
+Theme URI: http://lunaris.ba
+Description: A child theme of Lunaris
+Author: Lunaris.ba
+Version: 1.0.0
+Text Domain: lunaris
+Template: lunaris
+*/
+
+body {
+	font-size: 16px;
+	color: #2a2a2a;
+}
+.qodef-mobile-header-navigation ul li.menu-item-has-children>a:after {
+	font-size: 20px;
+}
+.woocommerce-form-register__submit {
+	margin-top:25px;
+}
+.woocommerce-info a {
+	 color:#dd9933;
+}
+.qodef-header-navigation ul li.qodef-menu-item--wide .qodef-drop-down-second-inner>ul>li>a {
+	font-size: 12px;
+}
+.elementor-element-ee15f0f .qodef-m-content-holder {
+    background: rgba(255,255,255,.6);
+    padding: 7px 10px 10px 10px;
+}
+table.wishlist_table {
+	font-size: 100%!important;
+}
+table td br {
+	display: block;
+}
+.woocommerce-shipping-methods label {
+	display: inline;
+}
+#custom_html-6 {
+	display: none;
+}
+#home-hero {
+	margin: 0 10px;
+}
+.qodef-header-navigation>ul>li>a {
+	font-size: 13px;
+}
+.qodef-header-navigation ul li.qodef-menu-item--wide .qodef-drop-down-second-inner>ul>li ul li>a {
+	font-size: 18px; 
+    color: #514f4f;
+}
+.yith-wcwl-popup-content .popup-description {
+    color: #444;
+	font-weight: normal!important;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+.yith-wcwl-popup-content h3 {
+	text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 1.5em;
+    margin: 0;
+    padding-bottom: 12px;
+}
+#qodef-page-mobile-header-inner {
+	padding: 0 20px;
+}
+.yith-wcwl-popup-content .wishlist-select {
+	min-width: 320px;
+}
+.yith-wcwl-popup-footer a {
+	color: #d93;
+    text-decoration: none!important;
+    position: relative;
+    vertical-align: middle;
+    width: auto;
+    margin: 0;
+    text-decoration: none;
+    text-transform: capitalize;
+    border-radius: 0;
+    outline: 0;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    -o-transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    background-color: transparent;
+    border: 1px solid #8b8b8b;
+    font-family: "EB Garamond",serif;
+    font-weight: 400;
+    font-style: italic;
+    color: #1d1d1d!important;
+    display: inline-block!important;
+    font-size: 16px;
+    line-height: 32px;
+    border-radius: 32px;
+    padding: 4px 24px!important;
+}
+.pp_content_container .pp_left,
+.pp_content_container .pp_right {
+	padding: 0!important;
+}
+.pp_content_container .pp_content {
+	width: 100%!important;
+}
+.pp_content_container .tab {
+	padding: 0 20px; 
+}
+.fleksamo .elementor-widget-wrap {
+	align-content: center;
+}
+#sb_instagram {
+	padding-bottom: 0!important;
+}
+.home .qodef-woo-product-categories {
+	display: none!important;
+}
+.footer-social {
+	margin-top: 16px;
+}
+.footer-social a{
+	display: inline-block;
+	max-width: 42px;
+    margin: 5px 5px 0px 0;
+}
+.wc-tabs-wrapper .qodef-shortcode {
+	display: none!important;
+}
+.woocommerce .widget_layered_nav_filters li a:before {
+	padding-right: 8px;
+    content: 'X';
+    color: #000;
+}
+.qodef-woo-results {
+	margin: 24px 0;
+}
+#qodef-woo-page.qodef--single .woocommerce-product-gallery.qodef-position--left figure>.qodef-woo-thumbnails-wrapper {
+	max-height: 480px;
+    overflow-y: auto;
+}
+.brend-logo {
+    margin: 24px auto;
+    display: block;
+    max-width: 240px;
+}
+.brend-logo.djeco {
+	max-width: 120px;
+}
+.brend-logo.mimi-lula {
+	max-width: 200px;
+}
+.brend-logo.kids-concept {
+	max-width: 120px;
+}
+.single-post.qodef-content-grid-1300 .qodef-content-grid {
+	max-width: 980px;
+}
+.qodef-e-info.qodef-info--top,
+#qodef-single-post-navigation {
+	display: none!important;
+}
+.qodef-blog {
+	color: #444;
+}
+.qodef-page-title .qodef-breadcrumbs a, .qodef-page-title .qodef-breadcrumbs span {
+	color: #676767;
+}
+#qodef-woo-page.qodef--cart .woocommerce-error, #qodef-woo-page.qodef--cart .woocommerce-info, #qodef-woo-page.qodef--cart .woocommerce-message {
+	border: 0;
+	border-top: 3px solid #ba933e;
+	background-color: #f7f7f7;
+}
+
+#qodef-woo-page .product .button.single_add_to_cart_button, .qodef-woo-shortcode .product .button.single_add_to_cart_button,
+#qodef-woo-page .button:not(.yith-wcqv-button), .qodef-woo-shortcode .button:not(.yith-wcqv-button),
+.qodef-button.qodef-layout--outlined
+{
+	background-color: #dead68; /* #F1CE9D; */
+}
+#qodef-page-footer-top-area {
+	padding: 72px 0;
+	background-image: url(https://lunaris.kinsta.cloud/wp-content/uploads/2021/08/lunaris-bg4.jpeg);
+	background-position: center 0;
+	background-size: auto;
+}
+
+.product .woocommerce-form-coupon-toggle,
+.product .qodef-quantity-buttons.quantity {
+	display: none;
+}
+th.product-total {
+	display: none;
+}
+#qodef-page-inner {
+	padding-top: 40px;
+}
+#qodef-woo-page.qodef--checkout #customer_details .form-row {
+	margin-bottom: 15px;
+}
+#qodef-woo-page.qodef--checkout .woocommerce-checkout-payment .place-order button {
+	background: #F1CE9D;
+	text-transform: uppercase;
+	width: 100%;
+	font-weight: 400;
+    font-style: normal;
+    font-family: 'Roboto Slab';
+}
+.qodef-h1, h1 {
+	font-size: 32px;
+	letter-spacing: 0.13em;
+}
+.qodef-page-title {
+	background-color: #efeff0;
+}
+#qodef-top-area {
+	background-color: #fde3be; /* #F0CD9C; */
+}
+#qodef-top-area .custom-html-widget,
+#qodef-top-area .widget a {
+	color: #000;
+}
+#qodef-woo-page.qodef--single .woocommerce-product-gallery.woocommerce-product-gallery--columns-4 .woocommerce-product-gallery__image {
+	border: 1px solid #e8e8e8;
+}
+#qodef-page-sidebar {
+	margin-top: 80px;
+}
+.container {
+	display: flex;
+}
+.elementor-col-66 {
+	width: 66%;
+	padding-right:45px;
+}
+.elementor-col-33 {
+	width: 33%;
+	padding-left:15px;
+}
+
+.qodef-quantity-buttons {
+	border: 0;
+}
+.woocommerce button[name="update_cart"],
+.woocommerce input[name="update_cart"] {
+	display: none;
+}
+#qodef-woo-page.qodef--cart .woocommerce-error, #qodef-woo-page.qodef--cart .woocommerce-info, #qodef-woo-page.qodef--cart .woocommerce-message {
+	padding: 15px 40px 15px;
+}
+#qodef-woo-page.qodef--cart .cart-collaterals .shop_table .cart-subtotal td,
+#qodef-woo-page.qodef--cart .cart-collaterals .shop_table td, 
+#qodef-woo-page.qodef--cart .cart-collaterals .shop_table .order-total td {
+	text-align: right;
+}
+#qodef-woo-page.qodef--cart .wc-proceed-to-checkout .checkout-button {
+	width: 100%;
+	text-align: center;
+}
+.woocommerce-page div.woocommerce .shop_table td ul li {
+	display: inline-block;
+}
+#qodef-related-posts .qodef-e-media {
+	max-height: 376px;
+}
+#qodef-top-area {
+	background-color: #FFEFB6;
+}
+/* Edits 2024*/
+.qodef-woo-product-marks-holder {
+	background-color: #90cad1;
+	height: auto!important;
+	border-radius: 20px;
+}
+.qodef-woo-product-mark.qodef-out-of-stock {
+	line-height: 20px!important;
+	padding: 4px 15px 4px 15px!important;
+	font-style: normal!important;
+	font-family: "Jost", sans-serif!important;
+	font-size: 13px!important;
+}
+
+@media only screen and (max-width: 1024px) {
+	
+	.container {
+		display: block;
+	}
+	.elementor-col-66 {
+		width: 100%;
+		padding: 0;
+	}
+	.elementor-col-33 {
+		width: 100%;
+		padding: 0;
+	}
+}
+.woocommerce-page div.woocommerce .woocommerce-error, .woocommerce-page div.woocommerce .woocommerce-info, .woocommerce-page div.woocommerce .woocommerce-message {
+	padding: 15px 40px;
+}
+.qodef-woo-dropdown-cart .qodef-e-title {
+	font-size: 12px;
+}
+.qodef-woo-dropdown-cart .qodef-m-action {
+	display: block;
+}
+.qodef-woo-dropdown-cart .qodef-m-action a {
+	width: 100%;
+	margin: 5px 0!important;
+}
+.qodef-top-bar-widget ul{
+ display: block;	
+}
+
+.qodef-top-bar-widget ul li{
+	display: inline-block;		
+	margin: 0 5px!important;
+}
+#qodef-woo-page.qodef--single .entry-summary .price {
+	font-size: 21px;
+	margin-top: 10px;
+}
+.qodef-woo-product-marks-holder {
+	top: 8px!important;
+	right: 8px!important;
+}
+#qodef-woo-page .qodef-woo-product-mark, .qodef-woo-shortcode .qodef-woo-product-mark {
+	padding: 0 15px;
+	width: auto;
+	border: 0;
+	color: #fff!important;
+	height: auto;
+	font-size: 14px;
+}
+.single-product .qodef-woo-product-mark.qodef-out-of-stock {
+	display: none!important;
+}
+a.edit {
+	color: #dd9933;
+}
+
+.qodef-h1, h1 {
+	font-weight: 500;
+}
+.qodef-login-opener-widget .qodef-login-opener .qodef-login-opener-text,
+.qodef-login-opener-widget .qodef-login-opener .qodef-login-opener-icon {
+	display: inline-block;
+	vertical-align: text-top;
+	padding-left: 5px;
+}
+.qodef-woo-product-list.qodef-gutter--huge ul.products>.product {
+	margin:0 0 32px;
+}
+.qodef-woo-product-list .qodef-woo-product-image {
+	padding: 4px;
+	background: #F0F6F7;
+/*	border: 1px solid #e2e2e2; */
+}
+.home #qodef-page-inner {
+	padding: 0;
+}
+.qodef-woo-product-list .product:hover .qodef-woo-product-image-inner {
+	opacity: 0;
+}
+.qodef-woo-product-list .qodef-woo-product-image:hover .qodef-woo-product-image-inner {
+	opacity: 1;
+	background: rgba(247,248,249,.75);
+}
+#qodef-woo-page .woocommerce-loop-product__title:hover {
+	text-decoration: underline;
+}
+.qodef-woo-product-list .qodef-woo-product-image-inner .qodef-woo-product-additional-icons .yith-wcwl-wishlistaddedbrowse a, .qodef-woo-product-list .qodef-woo-product-image-inner .qodef-woo-product-additional-icons .yith-wcwl-wishlistexistsbrowse a {
+	right: 0;
+	color: #1d1d1d;
+}
+.qodef-woo-product-list.qodef-item-layout--info-below-centered .qodef-woo-product-image-inner .qodef-woo-product-additional-icons .yith-wcwl-wishlistexistsbrowse a {
+	top: 30px;
+}
+.qodef-woo-product-list.qodef-item-layout--info-below-centered .qodef-woo-product-image-inner .qodef-woo-product-additional-icons .yith-wcwl-wishlistexistsbrowse {
+	height: auto;
+}
+#yith-wcwl-form .woocommerce-message {
+	background: #F0CC9C;
+    color: #222;
+    padding: 15px 20px;
+	border: none;
+}
+.heading-icon {
+	background: url(https://lunaris.kinsta.cloud/wp-content/uploads/2021/08/colorful-happy-birthday-cupcakes-candles-spelling-148323072.jpeg);
+	height: 214px;
+	background-position: bottom;
+	background-size: contain;
+	margin-top: 0;
+}
+.yith-wcwl-popup-content .wishlist-select {
+	margin: auto;
+}
+.yith-wcwl-popup-footer {
+	text-align: center;
+}
+.yith-wcwl-popup-footer a{
+	color: #dd9933;
+    text-decoration: underline;
+}
+.wishlist-page-links a{
+	color: #dd9933;
+}
+.wishlist_table.mobile tbody td.product-add-to-cart a.button, table.wishlist_table tbody td.product-add-to-cart a.button {
+	font-size: 16px;
+    line-height: 32px;
+    border-radius: 32px;
+	padding: 4px 24px!important;
+}
+.widget.widget_price_filter .price_slider_wrapper .ui-widget-content .ui-slider-handle:after {
+	width: 14px;
+    border-radius: 14px;
+}
+/* .godina-plus {
+    background: #FEE3BD;
+    padding: 4px 12px;
+    border-radius: 4px;
+    color: #000!important;
+    margin-top: 12px;
+    display: inline-block;
+} */
+
+#qodef-woo-page.qodef--single .product_meta .qodef-woo-meta-value {
+	font-style: normal;
+}
+#qodef-woo-page.qodef--single .woocommerce-tabs .wc-tab.woocommerce-Tabs-panel--additional_information {
+	margin-top: 24px;
+}
+#qodef-woo-page .button:not(.yith-wcqv-button), .qodef-woo-shortcode .button:not(.yith-wcqv-button) {
+	padding: 8px 28px;
+}
+#qodef-woo-page.qodef--single .product_meta .qodef-woo-meta-value {
+	color: #c39409;
+	font-size: 18px;
+}
+.qodef-woo-product-list .qodef-woo-product-image-inner {
+	align-items: end;
+}
+
+#qodef-woo-page.qodef--single .woocommerce-tabs .wc-tab.woocommerce-Tabs-panel--additional_information table th {
+/*	padding: 0 5px; */
+}
+#qodef-woo-page.qodef--single .woocommerce-tabs .wc-tab {
+	margin-top: 10px;
+}
+
+/* Cookies */
+.hidden {
+    display: none;
+}
+
+#cookie-banner {
+    padding: 0.5rem 1rem;
+    width: 100%;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: #EFEEF1;
+	z-index: 999999;
+}
+
+#cookie-banner div {
+    color: #444;
+    border-radius: 9999px;
+    padding: 0 0.75rem;
+    line-height: 1;
+    align-items: center;
+    display: inline-flex;
+	font-size: 14px;
+}
+#consent-cookies {
+	color: #fff;
+	cursor: pointer;
+	background: #000;
+    padding: 6px 10px;
+    display: inline-block;
+    border-radius: 6px;
+}
+
+#cookie-banner div span:first-child {
+    text-align: left;
+    margin-right: 0.5rem;
+    font-weight: 600;
+	font-size: 12px;
+    flex: 1 1 auto;
+}
+
+#cookie-banner div span:second-child {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    font-weight: 700;
+    display: flex;
+    cursor: pointer;
+    border-radius: 9999px;
+    background-color: #4299e1;
+}
+.lunaris-button {
+	margin-top: 12px;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: auto;
+    font-family: "Josefin Sans",sans-serif;
+    font-size: 18px;
+    line-height: 2em;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: capitalize;
+    outline: 0;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    -o-transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    transition: color .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;
+    background-color: transparent;
+    border: 1px solid #dd9933;
+    font-family: "EB Garamond",serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    color: #fff!important;
+	background: #dd9933;
+	border-radius: 32px;
+    padding: 8px 24px!important;
+    display: inline-block!important;
+}
+.wishlist_table.images_grid li .item-details table.item-details-table td, .wishlist_table.mobile li .item-details table.item-details-table td, .wishlist_table.mobile li table.additional-info td, .wishlist_table.modern_grid li .item-details table.item-details-table td {
+	font-size: inherit;
+	padding: 15px 7px;
+}
+.block-img {
+	display:block;
+}
+.qodef-blog .qodef-blog-item .qodef-e-media-image {	
+display: block;
+}
+.qodef-blog .qodef-blog-item .qodef-e-media-image img {	
+max-height: 400px;
+object-fit: cover;
+}
+.qodef-blog.qodef-item-layout--standard .qodef-e-media {
+	max-height: 485px;
+}
+
+/*CTA nema na zalihama*/
+.cwginstock-subscribe-form h4 {
+	margin: 0;
+}
+.cwginstock-subscribe-form .form-group.center-block:first-child {
+	display: inline-block;
+	width: 70%;
+	float: left;
+	margin: 0;
+}
+.cwginstock-subscribe-form .form-group.center-block input[type=email] {
+	text-align: left!important;
+	padding: 12px 15px 8px 15px;
+	font-size: 15px;
+	font-family: 'Josefin Sans';
+}
+
+.cwginstock-subscribe-form .form-group.center-block {
+	float: left;
+	width: 30%;
+}
+.cwginstock-subscribe-form .panel-body {
+	padding: 15px 0;
+}
+.cwginstock-subscribe-form .form-group.center-block input[type=submit] {
+	width: 100%;
+	background: #FFE790;
+	border-color: #d3bfb8;
+	font-family: 'Josefin Sans';
+	font-style: normal;
+	font-size: 16px;
+	letter-spacing: 1px;
+	line-height: 23px;
+	text-transform: uppercase;
+	padding: 12px 15px 9px 15px;
+}
+
+.cwginstock-subscribe-form .form-group.center-block input {
+	padding: 4px 15px;
+	width: 100%;
+}
+.cwginstock-subscribe-form .panel-primary>.panel-heading {
+	background-color: #C9E0E3!important;
+	border-color: #C9E0E3!important;
+	padding: 10px 10px 7px 10px;
+}
+.cwginstock-panel-heading h4 {
+	color: #000!important;
+	font-weight: 400;
+}
+.cwginstock-subscribe-form .panel-primary {
+	border-color: #ABCDDA!important;
+}
+
+.qodef--single .qodef-e-text {
+	max-width: 800px;
+	margin: auto;
+	font-size: 17px;
+}
+.qodef--single .qodef-e-text h2, .qodef--single .qodef-e-text h3, .qodef--single .qodef-e-text h4 {
+	margin-bottom: 0;
+}
+/*.qodef--single .qodef-e-text h2 {
+	color: #8fbece;
+}*/
+
+#qodef-woo-page.qodef--single .related {
+	margin-top: 44px;
+	text-align: center;
+}
+
+@media only screen and (max-width: 680px) {
+	.qodef-woo-product-list ul.products.columns-4>.product {
+		width:50%;
+	}
+	.qodef-woo-product-list.qodef-gutter--huge ul.products>.product {
+		padding: 0 12px;
+		margin: 0 0 12px;
+	}
+	#qodef-woo-page.qodef--single .woocommerce-product-gallery.woocommerce-product-gallery--columns-4 figure>.qodef-woo-thumbnails-wrapper .woocommerce-product-gallery__image {
+		max-width: 25%;
+	}
+}
+
+/***MailChimp****/
+#mc_embed_signup .mc-field-group {
+	width: 100%!important;
+}
+#mc_embed_signup .button {
+	justify-self: right;
+}
+#mc_embed_signup .foot {
+	width: 100%!important;
+	grid-template-columns: auto!important;
+}
+#mc_embed_signup .brandingLogo {
+	max-width: 120px;
+	opacity: 0.5;
+}
+#mc_embed_signup .button {
+	background-color: #BE5380!important;
+	height: auto!important;
+	padding: 7px 46px!important;
+	font-size: 18px!important;
+}
+#mc_embed_signup .button:hover {
+	background-color: #d36492!important;
+}
+
+#mc_embed_signup div#mce-responses {
+	margin: 0!important;
+}
+#mc_embed_signup h2 {
+	display: none!important;
+}
+#mc_embed_signup .helper_text, #mc_embed_signup {
+	background-color: #DAFFFA!important;
+}
+
+#mc_embed_signup {
+	border: 3px solid #EFBBCF!important;
+	padding: 30px 0!important;
+}
+
+#mc_embed_signup form {
+	width: 90%!important;
+	max-width: 400px!important;
+	margin: auto!important;
+}
+#mc_embed_signup .mc-field-group input {
+	border-color: #BE5380;
+}
+
+.woocommerce-result-count {
+	display: none;
+}
+.qodef-woo-product-title.woocommerce-loop-product__title {
+	font-family: inherit;
+    text-transform: none;
+    letter-spacing: initial;
+    font-size: 16px;
+}
+
+.woocommerce-products-header__title {
+	margin-bottom: 0px;
+}
+
+/****Mobile****/
+@media only screen and (min-width: 1441px) {
+  .home .qodef-content-grid-1300 .qodef-content-grid {
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 680px) {
+	
+    #qodef-page-footer-top-area {
+        padding:84px 0 94px;
+		background-position: inherit;
+    }
+	#qodef-page-inner {
+		padding-top: 20px;
+	}
+	.qodef-woo-product-list .qodef-woo-product-image .qodef-woo-product-image-inner {
+		background: transparent!important;
+		opacity: 1!important;
+	}
+	.qodef-woo-product-additional-icons,
+	.qodef-woo-product-image-inner .ajax_add_to_cart {
+		display: none!important;		
+	}
+	.qodef-woo-product-list .qodef-woo-product-image {
+		min-height: auto;
+	}
+	.qodef-content-grid {
+		width: 100%!important;
+		padding-left: 30px!important;
+		padding-right: 30px!important;
+	}
+	
+	#qodef-woo-page.qodef--single .entry-summary {
+		margin-top: 21px;
+	}
+	#custom_html-6 {
+		display: block;
+	}
+	.mobile-filter button {
+		display: block;
+		height: 46px;
+		width: 100%;
+		padding: 11px 20px;
+		margin: 0;
+		font-family: "EB Garamond",serif;
+		font-style: italic;
+		font-size: 18px;
+		line-height: 24px;
+		font-weight: 400;
+		color: #8b8b8b;
+		background-color: transparent;
+		border: 1px solid #ddd;
+		cursor: pointer;
+	}
+	.archive.woocommerce .qodef-page-sidebar-section {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		background: #fff;
+		height: 47px;
+		overflow: hidden;
+		padding: 0;
+		z-index: 9;
+	}
+	.woocommerce-ordering,
+	.woocommerce-ordering .select2-container {
+		width: 100%!important;
+	}
+	.archive.woocommerce .qodef-page-sidebar-section.active {
+		height: auto;
+		padding: 0 15px;
+	}
+	.archive.woocommerce #qodef-page-sidebar {
+		margin-top:0;
+	}
+	.elementor-30 .elementor-element.elementor-element-7a42382 .elementor-slide-heading {
+		font-size: 32px!important;
+	}
+	.elementor-30 .elementor-element.elementor-element-7a42382 .elementor-slide-description {
+		font-size: 16px!important;
+    	font-weight: 300;
+    	line-height: 1.5em!important;
+	}
+	
+	.qodef-woo-results {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 49%;
+		z-index: 10;
+		margin-top: 0;
+	}
+	#custom_html-6 .textwidget {
+		max-width: 50%;
+	}
+	
+	.post-type-archive .woocommerce-products-header,
+	.archive .woocommerce-products-header { 
+		padding-top: 46px; 
+		padding-bottom: 26px;
+	}
+	.woocommerce-products-header__title {
+		text-transform: none;
+		letter-spacing: inherit;
+		font-size: 26px;
+		margin-bottom: 0px;
+	}	
+	.qodef-woo-product-title.woocommerce-loop-product__title {
+		font-size: 15px;
+	}
+	
+	.cwginstock-subscribe-form .form-group.center-block:first-child {
+	width: 100%;
+}
+
+.cwginstock-subscribe-form .form-group.center-block {
+	width: 100%;
+}
+.cwginstock-subscribe-form .panel-body {
+	padding: 15px 0!important;
+}
+}
+
+.postid-6060 #attachment_4202 {
+	clear: none;
+}
+
+.term-description {
+	max-height: 98px;
+	position: relative;
+	overflow: hidden;
+}
+
+.widget .term-description {
+	max-height: 238px;
+}
+
+.widget .term-description .expand {
+    top: 208px;
+	background: #f5f2f2;
+}
+.term-description .expand {
+	cursor: pointer;
+    position: absolute;
+    width: 100%;
+    height: 34px;
+    text-align: left;
+    background: #fff;
+    top: 74px;
+    text-decoration: underline;
+}
+
+.term-description.active {
+	max-height: unset;
+	overflow: unset;
+}
+
+.term-description.active .expand{
+	display: none;
+}
+
+@media only screen and (max-width: 780px) {
+    .qodef-woo-product-list ul.products.columns-2>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-3>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-4>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-5>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-6>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-7>.product {
+        width: 50%
+    }
+
+    .qodef-woo-product-list ul.products.columns-8>.product {
+        width: 50%
+    }
+	#qodef-woo-page .qodef-woo-product-title {
+		text-transform: none;
+		letter-spacing: normal;
+		font-family: "Open Sans",sans-serif;
+	}
+	#qodef-woo-page .product .button.single_add_to_cart_button, .qodef-woo-shortcode .product .button.single_add_to_cart_button {
+		width: 100%;
+	}
+}
+
