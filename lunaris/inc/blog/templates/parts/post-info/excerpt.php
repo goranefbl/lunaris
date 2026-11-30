@@ -10,7 +10,7 @@ if ( post_password_required() ) {
 	}
 	
 	if ( ! empty( $excerpt ) ) {
-		$new_excerpt = ( $excerpt_length > 0 ) ? substr( $excerpt, 0, intval( $excerpt_length ) ) : $excerpt;
+		$new_excerpt = ( $excerpt_length > 0 ) ? mb_substr( $excerpt, 0, intval( $excerpt_length ), 'UTF-8' ) : $excerpt;
 		?>
 		<p itemprop="description" class="qodef-e-excerpt">
 			<?php echo strip_tags( strip_shortcodes( $new_excerpt ) ); ?>

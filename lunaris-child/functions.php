@@ -243,9 +243,12 @@ function lunaris_change_related_products_count($args)
 
     // Empty array
     $ids = array();
-    if ($terms) {
+    if ($terms && !is_wp_error($terms)) {
         foreach ($terms as $term) {
-            array_push($ids, $term->term_id);
+            $term_id = is_object($term) ? $term->term_id : ($term["term_id"] ?? null);
+            if ($term_id) {
+                array_push($ids, $term_id);
+            }
         }
 
         $ids_by_model_attribute = get_posts(array(
@@ -774,70 +777,81 @@ function check_api_key($request) {
 }
 
 function update_stock_callback($request) {
+    // Rate limit: skip if already ran within the last 60 seconds
+    if (get_transient('pantheon_stock_update_lock')) {
+        return new WP_REST_Response(array('status' => 'skipped', 'message' => 'Rate limited — try again in 60 seconds'), 200);
+    }
+    set_transient('pantheon_stock_update_lock', true, 60);
+
     $items = $request->get_json_params();
-    error_log(print_r("apdejtujemo proizvode", true));
     if (!is_array($items)) {
         return new WP_Error('invalid_input', 'Input must be an array of items', array('status' => 400));
     }
-    
+
+    // Build product_id => processing_quantity map in a single DB query
+    $processing_map = get_processing_quantities_map();
+
     $results = array();
-    
+
     foreach ($items as $item) {
         if (!isset($item['sku']) || !isset($item['quantity'])) {
             continue;
         }
-        
+
         $product_id = wc_get_product_id_by_sku($item['sku']);
-        
+
         if (!$product_id) {
             $results[] = array(
-                'sku' => $item['sku'],
-                'status' => 'error',
-                'message' => 'Product not found'
+                'sku'     => $item['sku'],
+                'status'  => 'error',
+                'message' => 'Product not found',
             );
             continue;
         }
-        
-        $product = wc_get_product($product_id);
-		
-		// Get the quantity of products in processing orders
-        $processing_quantity = get_product_quantity_in_processing_orders($product_id);
-        
-        // Calculate the new stock quantity
-        $new_quantity = max(0, $item['quantity'] - $processing_quantity);
-		
-		
-        $product->set_stock_quantity($new_quantity);
 
+        $product            = wc_get_product($product_id);
+        $processing_quantity = $processing_map[$product_id] ?? 0;
+        $new_quantity        = max(0, $item['quantity'] - $processing_quantity);
+
+        $product->set_stock_quantity($new_quantity);
         $product->save();
-        
+
         $results[] = array(
-            'sku' => $item['sku'],
-            'status' => 'success',
-            'new_quantity' => $new_quantity
+            'sku'          => $item['sku'],
+            'status'       => 'success',
+            'new_quantity' => $new_quantity,
         );
     }
-    
+
     return new WP_REST_Response($results, 200);
 }
 
+function get_processing_quantities_map() {
+    global $wpdb;
 
-function get_product_quantity_in_processing_orders($product_id) {
-    $processing_quantity = 0;
-    $orders = wc_get_orders(array(
-        'status' => 'processing',
-        'limit' => -1
-    ));
+    $rows = $wpdb->get_results("
+        SELECT
+            oim_product.meta_value AS product_id,
+            SUM(oim_qty.meta_value) AS total_qty
+        FROM {$wpdb->prefix}woocommerce_order_items oi
+        INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta oim_product
+            ON oi.order_item_id = oim_product.order_item_id
+            AND oim_product.meta_key = '_product_id'
+        INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta oim_qty
+            ON oi.order_item_id = oim_qty.order_item_id
+            AND oim_qty.meta_key = '_qty'
+        INNER JOIN {$wpdb->posts} p
+            ON oi.order_id = p.ID
+            AND p.post_status = 'wc-processing'
+        WHERE oi.order_item_type = 'line_item'
+        GROUP BY oim_product.meta_value
+    ");
 
-    foreach ($orders as $order) {
-        foreach ($order->get_items() as $item) {
-            if ($item->get_product_id() == $product_id) {
-                $processing_quantity += $item->get_quantity();
-            }
-        }
+    $map = array();
+    foreach ($rows as $row) {
+        $map[(int) $row->product_id] = (int) $row->total_qty;
     }
-
-    return $processing_quantity;
+    return $map;
 }
 
 
@@ -892,7 +906,7 @@ function add_custom_checkout_field( $checkout ) {
     woocommerce_form_field( 'holiday_packaging', array(
         'type'          => 'checkbox',
         'class'         => array('form-row-wide'),
-        'label'         => __('Želim besplatno praznično pakovanje', 'woocommerce'),
+        'label'         => __('Želim besplatno pakovanje', 'woocommerce'),
         'required'      => false,
     ), $checkout->get_value( 'holiday_packaging' ));
 }
@@ -970,3 +984,264 @@ add_filter('woocommerce_related_products', function($related_posts, $product_id,
     return array_slice($related_posts, 0, 4);
 
 }, 100, 3);
+
+add_action('init', function() {
+    remove_action('konsept_action_before_wrapper_close_tag', 'konsept_core_load_back_to_top');
+});
+
+add_filter('gettext', function($translated, $text, $domain) {
+    if ($domain === 'konsept' || $domain === 'konsept-core') {
+        if ($text === 'Read More') return 'Pročitaj više';
+        if ($text === 'Load More') return 'Učitaj još';
+    }
+    return $translated;
+}, 10, 3);
+
+add_action('wp_footer', function() {
+    if (!function_exists('is_product') || !is_product()) return;
+
+    global $product;
+    if (!$product instanceof WC_Product) $product = wc_get_product(get_the_ID());
+    if (!$product || !$product->is_purchasable() || !$product->is_in_stock()) return;
+    ?>
+    <div id="lunaris-sticky-buy" aria-hidden="true">
+        <div class="lsb-info">
+            <div class="lsb-title"><?php echo esc_html($product->get_name()); ?></div>
+            <div class="lsb-price"><?php echo $product->get_price_html(); ?></div>
+        </div>
+        <div class="lsb-actions">
+            <button type="button" class="lsb-btn lsb-buy">Kupi odmah</button>
+            <button type="button" class="lsb-btn lsb-cart">Dodaj u košaricu</button>
+        </div>
+    </div>
+    <style>
+        #lunaris-sticky-buy {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9990;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 12px;
+            background: #fff;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+            transform: translateY(110%);
+            transition: transform 0.25s ease;
+            color: #39303f;
+        }
+        #lunaris-sticky-buy.is-visible { transform: translateY(0); }
+        #lunaris-sticky-buy .lsb-info { display: none; }
+        #lunaris-sticky-buy .lsb-actions {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+        #lunaris-sticky-buy .lsb-btn {
+            flex: 1;
+            min-height: 48px;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+        #lunaris-sticky-buy .lsb-cart { background: #fb767e; color: #fff; }
+        #lunaris-sticky-buy .lsb-buy  { background: #ffe78f; color: #39303f; }
+        #lunaris-sticky-buy .lsb-btn:hover { opacity: 0.9; }
+        body.lsb-active { padding-bottom: 76px; }
+        @media (max-width: 480px) {
+            #lunaris-sticky-buy .lsb-btn { padding: 12px 10px; }
+        }
+        @media (min-width: 769px) {
+            #lunaris-sticky-buy {
+                left: auto;
+                right: 16px;
+                bottom: 16px;
+                width: auto;
+                padding: 8px;
+                gap: 8px;
+                background: transparent;
+                box-shadow: none;
+            }
+            #lunaris-sticky-buy .lsb-actions { flex: 0 0 auto; }
+            #lunaris-sticky-buy .lsb-btn {
+                flex: 0 0 auto;
+                min-width: 180px;
+                min-height: 44px;
+                padding: 10px 22px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+            }
+            body.lsb-active { padding-bottom: 0; }
+        }
+    </style>
+    <script>
+    (function(){
+        var bar = document.getElementById('lunaris-sticky-buy');
+        if (!bar) return;
+        var cartBtn = bar.querySelector('.lsb-cart');
+        var buyBtn  = bar.querySelector('.lsb-buy');
+        var ticking = false;
+        function update() {
+            ticking = false;
+            var show = window.scrollY > 100;
+            bar.classList.toggle('is-visible', show);
+            document.body.classList.toggle('lsb-active', show);
+            bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        }
+        window.addEventListener('scroll', function(){
+            if (!ticking) { requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+        update();
+
+        cartBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            var target = document.querySelector('form.cart .single_add_to_cart_button')
+                      || document.querySelector('.single_add_to_cart_button');
+            if (target) target.click();
+        });
+        buyBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            var target = document.querySelector('.kupi-odmah');
+            if (target) target.click();
+        });
+    })();
+    </script>
+    <?php
+});
+
+
+/* =========================================================================
+ * Komadići sreće: besplatna dostava kada je u korpi slikovnica sa tagom
+ * "komadici-srece" (latinica / ćirilica), bez obzira na iznos korpe.
+ * ========================================================================= */
+define('LUNARIS_KS_TAG', 'komadici-srece');
+
+function lunaris_ks_cart_has_tagged_product()
+{
+    if (!function_exists('WC') || !WC()->cart || !did_action('wp_loaded')) return false;
+    foreach (WC()->cart->get_cart() as $item) {
+        $pid = !empty($item['product_id']) ? $item['product_id'] : 0;
+        if ($pid && has_term(LUNARIS_KS_TAG, 'product_tag', $pid)) return true;
+    }
+    return false;
+}
+
+function lunaris_ks_products()
+{
+    $ids = get_posts([
+        'post_type'      => 'product',
+        'post_status'    => 'publish',
+        'posts_per_page' => 4,
+        'fields'         => 'ids',
+        'orderby'        => 'title',
+        'order'          => 'DESC', // latinica prije ćirilice
+        'tax_query'      => [['taxonomy' => 'product_tag', 'field' => 'slug', 'terms' => LUNARIS_KS_TAG]],
+    ]);
+    $products = [];
+    foreach ($ids as $id) {
+        $p = wc_get_product($id);
+        if ($p && $p->is_purchasable() && $p->is_in_stock()) $products[] = $p;
+    }
+    return $products;
+}
+
+// 1) Funkcionalnost: free_shipping metoda postaje dostupna ako je slikovnica u korpi.
+add_filter('woocommerce_shipping_free_shipping_is_available', function ($available, $package) {
+    if ($available) return $available;
+    foreach (($package['contents'] ?? []) as $item) {
+        if (!empty($item['product_id']) && has_term(LUNARIS_KS_TAG, 'product_tag', $item['product_id'])) return true;
+    }
+    return $available;
+}, 20, 2);
+
+// 2) Free Shipping Bar plugin: prikaži "otključano" kada je slikovnica u korpi.
+add_filter('option_wcfsb_settings', function ($settings) {
+    if (is_admin() && !wp_doing_ajax()) return $settings;
+    if (wp_doing_ajax() && isset($_REQUEST['action']) && $_REQUEST['action'] === 'wcfsb_save_settings') return $settings;
+    if (!is_array($settings) || empty($settings['goals']) || !lunaris_ks_cart_has_tagged_product()) return $settings;
+    foreach ($settings['goals'] as &$goal) {
+        if (($goal['type'] ?? '') === 'free_shipping') $goal['threshold'] = 0;
+    }
+    unset($goal);
+    return $settings;
+});
+
+// 3) UI: ponuda u korpi i na checkoutu dok dostava nije besplatna.
+function lunaris_ks_should_show_offer()
+{
+    if (!WC()->cart || WC()->cart->is_empty() || !WC()->cart->needs_shipping()) return false;
+    if (lunaris_ks_cart_has_tagged_product()) return false;
+    foreach (WC()->shipping()->get_packages() as $package) {
+        foreach (($package['rates'] ?? []) as $rate) {
+            if ($rate->method_id === 'free_shipping' || (float) $rate->cost == 0) return false;
+        }
+    }
+    return true;
+}
+
+function lunaris_ks_offer_html()
+{
+    $products = lunaris_ks_products();
+    if (!$products) return '';
+    $base = is_checkout() ? wc_get_checkout_url() : wc_get_cart_url();
+    ob_start(); ?>
+    <div class="lunaris-ks-offer">
+        <div class="lks-head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Dodajte slikovnicu <strong>„Komadići sreće“</strong> i dostava je <strong>BESPLATNA!</strong></span>
+        </div>
+        <div class="lks-items">
+            <?php foreach ($products as $p) : ?>
+                <div class="lks-item">
+                    <a class="lks-img" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo $p->get_image('woocommerce_gallery_thumbnail'); ?></a>
+                    <div class="lks-info">
+                        <a class="lks-name" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a>
+                        <span class="lks-price"><?php echo $p->get_price_html(); ?></span>
+                    </div>
+                    <a class="lks-add" rel="nofollow" href="<?php echo esc_url(add_query_arg('add-to-cart', $p->get_id(), $base)); ?>">Dodaj</a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+function lunaris_ks_offer_row()
+{
+    if (!lunaris_ks_should_show_offer()) return;
+    $html = lunaris_ks_offer_html();
+    if ($html) echo '<tr class="lunaris-ks-row"><td colspan="2">' . $html . '</td></tr>';
+}
+add_action('woocommerce_cart_totals_after_shipping', 'lunaris_ks_offer_row');
+add_action('woocommerce_review_order_after_shipping', 'lunaris_ks_offer_row');
+
+add_action('wp_head', function () {
+    if (!function_exists('is_cart') || (!is_cart() && !is_checkout())) return; ?>
+    <style>
+        .lunaris-ks-row td { padding: 12px 0 !important; border: 0 !important; }
+        .lunaris-ks-row td::before { display: none !important; }
+        .lunaris-ks-offer { background: #d8f3f7; border-radius: 8px; padding: 14px; color: #39303f; text-align: left; }
+        .lunaris-ks-offer .lks-head { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; margin-bottom: 10px; }
+        .lunaris-ks-offer .lks-head svg { flex: 0 0 auto; margin-top: 1px; }
+        .lunaris-ks-offer .lks-items { display: flex; flex-direction: column; gap: 8px; }
+        .lunaris-ks-offer .lks-item { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 6px; padding: 8px; }
+        .lunaris-ks-offer .lks-img { flex: 0 0 48px; }
+        .lunaris-ks-offer .lks-img img { width: 48px !important; height: 48px; object-fit: cover; border-radius: 4px; display: block; margin: 0 !important; }
+        .lunaris-ks-offer .lks-info { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+        .lunaris-ks-offer .lks-name { color: #39303f; font-weight: 600; text-decoration: none; }
+        .lunaris-ks-offer .lks-price { font-size: 13px; }
+        .lunaris-ks-offer .lks-add { flex: 0 0 auto; background: #39303f; color: #fff !important; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+        .lunaris-ks-offer .lks-add:hover { opacity: .85; }
+    </style>
+<?php });
+
+// "Pošiljka 1" -> "Pošiljka" (sajt uvijek ima samo jednu pošiljku)
+add_filter('woocommerce_shipping_package_name', function ($name) {
+    return 'Pošiljka';
+}, 20);
