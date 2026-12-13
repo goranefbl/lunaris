@@ -414,6 +414,8 @@ function lunaris_ks_quick_offer()
         .lunaris-ks-quick .lkq-item.is-selected .lkq-btn { background: #10b981; }
         .lunaris-ks-quick .lkq-total { margin-top: 10px; font-weight: 600; }
         .lunaris-ks-quick .lkq-total .lkq-free { color: #0a7a55; }
+        .lunaris-ks-quick .lkq-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+        .lunaris-ks-quick .lkq-pitch { margin-top: 6px; font-size: 13px; }
         @media (max-width: 420px) { .lunaris-ks-quick .lkq-items { flex-direction: column; } }
     </style>
     <script>
@@ -423,6 +425,8 @@ function lunaris_ks_quick_offer()
         window.lunarisKsSelected = null;
 
         function fmt(n) { return n.toFixed(2).replace('.', ',') + ' KM'; }
+        function fmtShort(n) { return (Math.round(n * 100) / 100).toString().replace('.', ',') + ' KM'; }
+        var minPrice = cfg.offer.length ? Math.min.apply(null, cfg.offer.map(function (o) { return o.price; })) : 0;
         function esc(s) { return $('<div>').text(s).html(); }
 
         function setField(val) {
@@ -441,6 +445,7 @@ function lunaris_ks_quick_offer()
                 ? 'Ukupno: ' + fmt(total) + ', <span class="lkq-free">dostava besplatna</span>'
                 : 'Ukupno: ' + fmt(cfg.price) + ' + dostava ' + fmt(cfg.shipping);
             $box.find('.lkq-total').html(html);
+            $box.find('.lkq-pitch').toggle(!sel);
         }
 
         function buildBox() {
@@ -454,8 +459,10 @@ function lunaris_ks_quick_offer()
                     '<span class="lkq-btn">Dodaj</span></div></div>';
             }).join('');
             var $box = $('<div class="lunaris-ks-quick">' +
+                '<div class="lkq-title">Kupujete praznične poklone?</div>' +
                 '<div class="lkq-head">' + truck + '<span>Dodajte slikovnicu <strong>„Komadići sreće“</strong> i dostava je <strong>BESPLATNA!</strong></span></div>' +
-                '<div class="lkq-items">' + items + '</div><div class="lkq-total"></div></div>');
+                '<div class="lkq-items">' + items + '</div><div class="lkq-total"></div>' +
+                '<div class="lkq-pitch">Umjesto da platite ' + fmtShort(cfg.shipping) + ' za poštarinu, za samo <strong>' + fmtShort(minPrice - cfg.shipping) + ' više</strong> dobijete još jedan poklon!</div></div>');
             renderTotal($box);
             return $box;
         }
